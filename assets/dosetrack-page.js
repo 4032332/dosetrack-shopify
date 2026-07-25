@@ -94,7 +94,7 @@ const stageEl=document.getElementById("stage");
 /* ?p=0.42 pins the timeline to a fixed point — used to review a single
    beat of the choreography without scrolling. No effect without the param. */
 const LOCK=(()=>{const v=new URLSearchParams(location.search).get("p");
-  return v===null?null:clamp(parseFloat(v));
+  return v===null?null:clamp(parseFloat(v));})();
 function actProgress(){
   if(LOCK!==null) return LOCK;
   const total=act.offsetHeight-innerHeight;
