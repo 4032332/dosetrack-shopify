@@ -79,8 +79,16 @@ img{max-width:100%;display:block}
      -webkit-backdrop-filter:saturate(180%) blur(24px);
      border-bottom:1px solid transparent;transition:border-color .4s,opacity .5s}
 .nav.solid{border-bottom-color:var(--hair)}
-.nav .brand{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.03em;
-            display:flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none}
+/* Script wordmark. Leckerli One has no bold, so weight stays 400 and presence
+   comes from size + the gradient fill instead. Sits optically low against the
+   rounded UI type, hence the small translate. */
+.nav .brand{font-family:"Leckerli One",var(--display);font-weight:400;font-size:1.34rem;
+            letter-spacing:0;display:flex;align-items:center;gap:.55rem;
+            color:inherit;text-decoration:none}
+.nav .brand .wm{background:linear-gradient(96deg,var(--a1),var(--a2) 52%,var(--a3));
+                -webkit-background-clip:text;background-clip:text;color:transparent;
+                transform:translateY(-1px);transition:filter .3s var(--ease)}
+.nav .brand:hover .wm{filter:saturate(1.25) brightness(1.06)}
 .nav .dot{width:15px;height:15px;border-radius:50%;
           background:conic-gradient(from -90deg,var(--a1),var(--a2),var(--a3),var(--a1));
           box-shadow:inset 0 0 0 3.5px var(--porcelain);transition:background .6s var(--ease)}
@@ -91,7 +99,29 @@ img{max-width:100%;display:block}
 .nav .buy{background:var(--a2);color:#fff;padding:.44rem 1.05rem;border-radius:100px;
           font-weight:600;font-size:.8rem;transition:background .6s var(--ease),transform .2s}
 .nav .buy:hover{color:#fff;transform:scale(1.04)}
-@media(max-width:760px){.nav .links a:not(.buy){display:none}}
+/* outline sibling to .buy — the app is half the product, so the route to it
+   stays visible at every width, unlike the section anchors */
+.nav .applink{display:inline-flex;align-items:center;gap:.34rem;font-weight:600;
+              font-size:.8rem;padding:.4rem 1rem;border-radius:100px;color:var(--a2);
+              border:1.5px solid color-mix(in srgb,var(--a2) 38%,transparent);
+              transition:background .25s,border-color .25s,transform .2s}
+.nav .applink:hover{color:var(--a2);background:var(--tint);
+                    border-color:var(--a2);transform:scale(1.04)}
+@media(max-width:760px){
+  .nav .links a:not(.buy):not(.applink){display:none}
+  .nav .links{gap:.6rem}
+  .nav .applink{padding:.34rem .78rem;font-size:.72rem}
+}
+/* in-page CTA at the foot of the app section */
+.applink-cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.7rem;
+             background:var(--a2);color:#fff;text-decoration:none;font-weight:600;
+             font-size:.95rem;padding:.85rem 1.5rem;border-radius:100px;
+             box-shadow:0 10px 24px color-mix(in srgb,var(--a2) 26%,transparent);
+             transition:transform .2s var(--ease),box-shadow .3s}
+.applink-cta:hover{transform:translateY(-2px) scale(1.02);
+                   box-shadow:0 15px 30px color-mix(in srgb,var(--a2) 34%,transparent)}
+.applink-cta .ar{transition:transform .25s var(--ease)}
+.applink-cta:hover .ar{transform:translateX(3px)}
 
 /* ---------- entrance ---------- */
 @keyframes wordIn{from{opacity:0;transform:translateY(14px);filter:blur(10px)}
@@ -200,6 +230,16 @@ img{max-width:100%;display:block}
        border-radius:13.5%/6.2%;background:#0B0D14;padding:2.4%;
        box-shadow:0 50px 80px -28px rgba(15,20,45,.42),0 0 0 1px rgba(255,255,255,.5) inset}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:11.4%/5.3%}
+/* Milli belongs to the app half of the product, so she leans in from behind the
+   phone rather than floating free. Overrides .phone img, which is a screenshot rule. */
+.phone .milli{position:absolute;left:-19%;bottom:-4%;width:44%;height:auto;
+              object-fit:contain;border-radius:0;z-index:3;pointer-events:none;
+              filter:drop-shadow(0 16px 22px rgba(15,20,45,.20));
+              animation:milliFloat 5.5s var(--ease) infinite alternate}
+@keyframes milliFloat{from{transform:translateY(0) rotate(-2.2deg)}
+                      to{transform:translateY(-10px) rotate(2.2deg)}}
+@media(prefers-reduced-motion:reduce){.phone .milli{animation:none}}
+@media(max-width:760px){.phone .milli{width:36%;left:-12%}}
 .notif{position:absolute;left:-8%;right:-8%;top:8.5%;
        background:rgba(252,252,253,.84);backdrop-filter:blur(22px) saturate(180%);
        -webkit-backdrop-filter:blur(22px) saturate(180%);
@@ -303,7 +343,8 @@ footer{border-top:1px solid var(--hair);padding:clamp(36px,5vh,56px) 0 clamp(48p
 .disclaimer b{color:var(--muted);font-weight:600}
 .footrow{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;margin-top:1.8rem;
          font-size:.76rem;color:var(--muted-2)}
-.footrow .brand{font-family:var(--display);font-weight:800;color:var(--ink);font-size:.92rem;
+.footrow .brand{font-family:"Leckerli One",var(--display);font-weight:400;color:var(--a2);
+                font-size:1.18rem;letter-spacing:0;
                 margin-right:auto}
 
 /* ---------- narrow screens: product sits above the copy ---------- */

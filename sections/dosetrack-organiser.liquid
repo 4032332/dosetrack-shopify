@@ -15,10 +15,12 @@
 <div id="fallback"><img src="{{ 'dt-still-purple.webp' | asset_url }}" width="782" height="726" alt="The DoseTrack Organiser, a seven-chamber rotary pill container."></div>
 
 <nav class="nav" id="nav">
-  <a class="brand" href="#top"><i class="dot"></i> DoseTrack</a>
+  <a class="brand" href="#top"><i class="dot"></i><span class="wm">DoseTrack</span></a>
   <div class="links">
     <a href="#week">The week</a><a href="#explode">Mechanism</a>
     <a href="#app">The app</a>
+    <a class="applink" href="https://neurotrocity.com/dosetrack/landing/">Get the app
+      <span aria-hidden="true">↗</span></a>
     <a href="#buy" class="buy">Buy</a>
   </div>
 </nav>
@@ -129,9 +131,12 @@
             <p>Plus adds PDF adherence reports for your doctor, caregiver mode, and the box
                scanner.</p></div></div>
         </div>
+        <a class="applink-cta rv" data-d="3" href="https://neurotrocity.com/dosetrack/landing/">
+          Get the DoseTrack app <span class="ar" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="phone" id="phone">
         <img src="{{ 'dt-today.webp' | asset_url }}" width="560" height="1217" alt="The DoseTrack Today screen showing today's doses and an adherence ring.">
+        <img class="milli" src="{{ 'dt-milli.webp' | asset_url }}" width="480" height="480" alt="Milli, the DoseTrack mascot, a smiling pill bottle.">
         <div class="notif" id="notif">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"
             stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
