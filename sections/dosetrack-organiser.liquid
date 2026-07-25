@@ -1,0 +1,263 @@
+
+{%- assign dt = all_products['dosetrack-organiser'] -%}
+<script type="application/json" id="dt-routes">
+{ "cartAdd": {{ routes.cart_add_url | json }}, "cart": {{ routes.cart_url | json }} }
+</script>
+<script type="application/json" id="dt-variants">
+{
+  {%- for v in dt.variants -%}
+  "{{ v.sku }}": { "id": {{ v.id }}, "price": {{ v.price }}, "available": {{ v.available }} }
+  {%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+}
+</script>
+<div id="stage"><canvas id="gl"></canvas></div>
+<div id="fallback"><img src="{{ 'dt-still-purple.webp' | asset_url }}" width="782" height="726" alt="The DoseTrack Organiser, a seven-chamber rotary pill container."></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><i class="dot"></i> DoseTrack</a>
+  <div class="links">
+    <a href="#week">The week</a><a href="#explode">Mechanism</a>
+    <a href="#app">The app</a>
+    <a href="#buy" class="buy">Buy</a>
+  </div>
+</nav>
+
+<div class="act">
+
+  <!-- ===== HERO ===== -->
+  <section class="panel" id="hero">
+    <div class="pin hero-pin">
+      <div class="hero-top">
+        <h1 class="d1" id="h1"></h1>
+      </div>
+      <div class="hero-bot">
+        <p class="lede late" style="animation-delay:.9s">A week of medication you can hold — and
+          an app that remembers every dose you take from it.</p>
+        <div class="cue late" style="animation-delay:1.1s"><i></i>Scroll to open</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE WEEK ===== -->
+  <section class="panel" id="week">
+    <div class="pin week-pin">
+      <div class="week-head">
+        <span class="eyebrow">A week in the hand</span>
+        <span class="count">Wedge <b id="count">01</b> / 07</span>
+      </div>
+      <div class="rail" id="rail" aria-hidden="true"></div>
+      <div></div>
+      <div class="wcs">
+        <div class="wc" data-beat="0">
+          <span class="eyebrow">Sunday night</span>
+          <h3>Lid off. Fill the week.</h3>
+          <p>The tinted lid lifts clear and all seven wedges are open at once. You load the week in
+             a single sitting — at the kitchen table, not in a hurry at 7am with a fistful of
+             bottles.</p>
+        </div>
+        <div class="wc" data-beat="1">
+          <span class="eyebrow">Lid back on</span>
+          <h3>Closed, it's just a pebble.</h3>
+          <p>Flat, sealed and smooth — no catches, no corners. It goes in a bag, a glovebox or a
+             coat pocket and nothing inside it moves.</p>
+        </div>
+        <div class="wc" data-beat="2">
+          <span class="eyebrow">Seven days later</span>
+          <h3>Empty is the proof.</h3>
+          <p>By the end of the week the answer to "did I take it?" is sitting in your hand.
+             Seven empty wedges — and a full history waiting in the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DRAWER ===== -->
+  <section class="panel copy-low" id="drawer">
+    <div class="pin">
+      <div class="side right">
+        <span class="eyebrow">Dispensing</span>
+        <h2 class="d2">Press, turn,<br>tip it out.</h2>
+        <p class="lede">Slide the latch, press the button, and the carousel steps round one wedge
+           at a time. Only the wedge at the latch can empty — the other six stay shut behind the
+           shell, so a whole week never lands in your palm at once.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPLODED ===== -->
+  <section class="panel copy-low" id="explode">
+    <div class="pin">
+      <div class="side right">
+        <span class="eyebrow">Mechanism</span>
+        <h2 class="d2">Four parts.<br>Nothing to charge.</h2>
+        <p class="lede">No battery, no pairing, no firmware. It works in a blackout, on a plane,
+           and on the day you forget to charge everything else.</p>
+        <div class="parts">
+          <div><span class="n">01</span><h4>Tinted lid</h4>
+            <p>Lifts clear so all seven wedges fill at once.</p></div>
+          <div><span class="n">02</span><h4>Carousel</h4>
+            <p>Seven wedges that step round on the button.</p></div>
+          <div><span class="n">03</span><h4>Latch</h4>
+            <p>Opens one wedge at the rim, keeps six shut.</p></div>
+          <div><span class="n">04</span><h4>Shell</h4>
+            <p>A rounded pebble that lives in a bag or a pocket.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= AFTER THE 3D ACT ================= -->
+<div class="after">
+
+  <section class="pair" id="app">
+    <div class="wrap pair-grid">
+      <div>
+        <span class="eyebrow rv">The other half</span>
+        <h2 class="d2 rv" data-d="1">The tin can't<br>remind you.</h2>
+        <p class="lede rv" data-d="2">So it ships with the half that can. DoseTrack sends the
+           reminder, takes the tap, and keeps the record — on your iPhone and your wrist.</p>
+        <div class="feat">
+          <div class="rv"><span class="k">Free</span><div><b>Five medications, forever</b>
+            <p>Reminders, refill countdown, history, widgets and CSV export are never behind a
+               paywall.</p></div></div>
+          <div class="rv" data-d="1"><span class="k">Free</span><div><b>Local-first by default</b>
+            <p>No account needed. Nothing leaves your device unless you choose to sign in.</p></div></div>
+          <div class="rv" data-d="2"><span class="k">Plus</span><div><b>Unlimited medications</b>
+            <p>Plus adds PDF adherence reports for your doctor, caregiver mode, and the box
+               scanner.</p></div></div>
+        </div>
+      </div>
+      <div class="phone" id="phone">
+        <img src="{{ 'dt-today.webp' | asset_url }}" width="560" height="1217" alt="The DoseTrack Today screen showing today's doses and an adherence ring.">
+        <div class="notif" id="notif">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+          <div><b>DoseTrack</b><p>Time for your morning dose. Metformin, 8:00.</p></div>
+          <time>now</time>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plus">
+    <div class="wrap">
+      <div class="ticket rv">
+        <div class="ticket-l">
+          <span class="eyebrow">In the box</span>
+          <h3 class="d3">One month of DoseTrack Plus, on us.</h3>
+          <p>Every organiser ships with a single-use code on the card inside. Redeem it in the app
+             for unlimited medications, PDF doctor reports, caregiver mode and the medication box
+             scanner. No card required to start.</p>
+        </div>
+        <div class="ticket-r">
+          <span class="cap">Redeem in app</span>
+          <div class="code">DT–PLUS–••••</div>
+          <small>One month free, then $5.99/month or $29.99/year if you keep it. Cancel any time —
+                 the organiser works either way.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="buybox" id="buy">
+    <div class="wrap">
+      <div class="buy-grid rv">
+        <div class="buy-col">
+          <div class="buy-fig" id="buyFig">
+            <img src="{{ 'dt-still-blue.webp' | asset_url }}" width="749" height="676"   data-way="blue"
+                 alt="The DoseTrack Organiser in blue, seen from above.">
+            <img src="{{ 'dt-still-purple.webp' | asset_url }}" width="782" height="726" data-way="violet" class="on"
+                 alt="The DoseTrack Organiser in purple, seen from above.">
+            <img src="{{ 'dt-still-orange.webp' | asset_url }}" width="703" height="700" data-way="orange"
+                 alt="The DoseTrack Organiser in orange, with its printed citrus lid.">
+          </div>
+          <div class="chips" id="chips"></div>
+          <p class="chip-name" id="chipName">Blue</p>
+        </div>
+        <div>
+          <span class="eyebrow">DoseTrack Organiser</span>
+          <div class="price" style="margin:.5rem 0 .3rem" id="price">A$15</div>
+          <p class="body" style="margin:0">Shipping included, anywhere in Australia. Comes with one month of DoseTrack Plus.</p>
+          <div class="opts" id="opts">
+            <button class="opt" aria-pressed="true" data-price="15" data-tier="one">
+              <span class="r"></span><span class="t"><b>One organiser</b>
+              <small>A single week, one colour</small></span><span class="p">A$15</span></button>
+            <button class="opt" aria-pressed="false" data-price="28" data-tier="two">
+              <span class="r"></span><span class="t"><b>Two</b>
+              <small>One in the bag, one by the kettle</small></span>
+              <span class="tag">Save 7%</span><span class="p">A$28</span></button>
+            <button class="opt" aria-pressed="false" data-price="39" data-tier="three">
+              <span class="r"></span><span class="t"><b>All three colours</b>
+              <small>Blue, purple and orange</small></span>
+              <span class="tag">Save 13%</span><span class="p">A$39</span></button>
+          </div>
+          <div id="pair" hidden style="margin:.9rem 0 0">
+            <p class="chip-name" style="margin:0 0 .55rem">Second organiser</p>
+            <div class="chips" id="chips2"></div>
+          </div>
+          <button class="cta" id="cta">Add to bag</button>
+          <p class="chip-name" id="buyMsg" style="margin:.6rem 0 0;min-height:1.2em"></p>
+          <div class="reassure">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shipping included</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30-day returns</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ships Australia-wide</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div class="wrap">
+      <dl class="spec-grid rv">
+        <div><dt>Wedges</dt><dd>7<em>Unmarked — use them for days or for doses</em></dd></div>
+        <div><dt>Mechanism</dt><dd>Rotary<em>Press the button, step one wedge</em></dd></div>
+        <div><dt>Power</dt><dd>None<em>Nothing to charge or pair</em></dd></div>
+        <div><dt>Colours</dt><dd>Three<em>Blue, purple, and printed orange</em></dd></div>
+        <div><dt>In the box</dt><dd>Organiser<em>Plus a one-month DoseTrack Plus code</em></dd></div>
+        <div><dt>Works with</dt><dd>iPhone<em>DoseTrack on iOS 17 and Apple Watch</em></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="disclaimer"><b>Please read.</b> The DoseTrack Organiser is a storage container, and
+      the DoseTrack app is a medication reminder and scheduling tool. Neither provides medical or
+      pharmaceutical advice, and the app is only as accurate as the information you enter. Always
+      consult a qualified medical practitioner before taking, changing or stopping any medication,
+      and never rely on this product or the app as your sole method for managing critical or
+      time-sensitive medications. In an emergency, contact your local emergency services
+      immediately.</p>
+      <div class="footrow">
+        <span class="brand">DoseTrack</span>
+        <span>Made with care by Neurotrocity</span>
+        <span>Privacy</span><span>Terms</span><span>Support</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="{{ 'dosetrack-three.js' | asset_url }}" defer></script>
+<script src="{{ 'dosetrack-hdr.js' | asset_url }}" defer></script>
+<script src="{{ 'dosetrack-scene.js' | asset_url }}" defer></script>
+<script src="{{ 'dosetrack-page.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "DoseTrack Organiser",
+  "settings": [],
+  "presets": [
+    {
+      "name": "DoseTrack Organiser"
+    }
+  ]
+}
+{% endschema %}

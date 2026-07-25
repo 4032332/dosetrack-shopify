@@ -1,0 +1,22 @@
+{% comment %}
+  The store sells one product, and the organiser page IS the product page.
+  Any other product falls back to a plain listing so the route never 404s.
+{% endcomment %}
+{% if product.handle == 'dosetrack-organiser' %}
+  {% section 'dosetrack-organiser' %}
+{% else %}
+  <div class="wrap" style="padding:8rem 0 6rem;max-width:760px">
+    <h1 class="d2">{{ product.title }}</h1>
+    <div class="body">{{ product.description }}</div>
+    <form action="{{ routes.cart_add_url }}" method="post" style="margin-top:2rem">
+      <select name="id" class="opt" style="padding:.7rem">
+        {% for v in product.variants %}
+          <option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %}>
+            {{ v.title }} — {{ v.price | money }}
+          </option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="cta" style="margin-top:1rem">Add to bag</button>
+    </form>
+  </div>
+{% endif %}

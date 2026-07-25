@@ -1,0 +1,8 @@
+<div class="wrap" style="padding:7rem 0 6rem;max-width:820px">
+<h1 class="d3">Collections</h1>
+  <ul style="margin-top:2rem;line-height:2.2">
+    {% for collection in collections %}
+      <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+    {% endfor %}
+  </ul>
+</div>

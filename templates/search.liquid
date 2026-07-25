@@ -1,0 +1,10 @@
+<div class="wrap" style="padding:7rem 0 6rem;max-width:820px">
+<h1 class="d3">Search</h1>
+  <form action="{{ routes.search_url }}" method="get"><input type="search" name="q" value="{{ search.terms | escape }}"
+    style="padding:.7rem;width:100%;max-width:420px"></form>
+  {% if search.performed %}
+    <ul style="margin-top:2rem;line-height:2.2">
+      {% for item in search.results %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>
