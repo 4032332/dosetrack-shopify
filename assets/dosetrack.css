@@ -64,7 +64,7 @@ img{max-width:100%;display:block}
   background-size:160px 160px}
 #stage canvas{width:100%;height:100%;display:block;position:relative}
 #fallback{position:fixed;inset:0;z-index:1;display:none;place-items:center;padding:12vh 8vw}
-#fallback img{max-height:64vh;width:auto;
+#fallback img{max-height:64vh;width:auto;height:auto;
               filter:drop-shadow(0 40px 60px rgba(20,25,45,.25))}
 .no-webgl #stage{display:none}
 .no-webgl #fallback{display:grid}
@@ -252,7 +252,10 @@ img{max-width:100%;display:block}
 .buy-col{display:grid;justify-items:center;gap:.9rem}
 .buy-fig{position:relative;width:100%;max-width:420px;aspect-ratio:1;
          display:grid;place-items:center}
-.buy-fig img{position:absolute;width:92%;opacity:0;transform:scale(.97);
+/* height:auto keeps the aspect ratio when the theme build stamps intrinsic
+   width/height attributes onto the tag — without it the height attribute wins
+   and the still stretches into an oval */
+.buy-fig img{position:absolute;width:92%;height:auto;opacity:0;transform:scale(.97);
              transition:opacity .5s var(--ease),transform .5s var(--ease);
              filter:drop-shadow(0 26px 34px rgba(15,20,45,.28))}
 .buy-fig img.on{opacity:1;transform:none}
