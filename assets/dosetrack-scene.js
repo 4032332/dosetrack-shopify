@@ -26,6 +26,11 @@
 function createStage(canvas, opts = {}) {
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* the aspect the framing was composed at, and the resulting camera pull-back
+     factor — see resize() */
+  const REF_ASPECT = 1.55;
+  let fit = 1;
+
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: true, alpha: true, powerPreference: "high-performance",
     preserveDrawingBuffer: true
@@ -491,7 +496,7 @@ function createStage(canvas, opts = {}) {
     shadow.scale.setScalar(0.85 + (1 - height) * 0.55);
     shadowMat.opacity = 0.9 - height * 0.55;
 
-    camera.position.set(px * 0.13, cur.camY, cur.camZ);
+    camera.position.set(px * 0.13, cur.camY * fit, cur.camZ * fit);
     camera.lookAt(cur.ox * 0.5, 0, 0);
     renderer.render(scene, camera);
   }
@@ -501,6 +506,13 @@ function createStage(canvas, opts = {}) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
+
+    /* A perspective camera holds the VERTICAL extent constant, so the horizontal
+       extent shrinks as the viewport narrows. The product is a wide flat disc,
+       so at a phone's ~0.46 aspect it runs far outside the frame and collides
+       with the copy. Pull the camera back to hold roughly the horizontal
+       framing the scene was composed at. Capped so it never dollies to a dot. */
+    fit = Math.min(2.4, Math.max(1, REF_ASPECT / camera.aspect));
   }
 
   return { set(n) { Object.assign(S, n); }, frame, resize,

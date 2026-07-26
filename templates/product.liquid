@@ -5,7 +5,7 @@
 {% if product.handle == 'dosetrack-organiser' %}
   {% section 'dosetrack-organiser' %}
 {% else %}
-  <div class="wrap" style="padding:8rem 0 6rem;max-width:760px">
+  <div class="wrap" style="padding:8rem var(--gut) 6rem;max-width:760px">
     <h1 class="d2">{{ product.title }}</h1>
     <div class="body">{{ product.description }}</div>
     <form action="{{ routes.cart_add_url }}" method="post" style="margin-top:2rem">

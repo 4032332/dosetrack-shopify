@@ -1,4 +1,9 @@
-<div class="wrap" style="padding:7rem 0 6rem;max-width:820px">
+{% comment %}
+  Flex rows rather than a table. A table's intrinsic minimum width (thumbnail +
+  quantity field + a nowrap price) exceeds a phone viewport and drags the whole
+  page wider than the screen, which clips everything on the right.
+{% endcomment %}
+<div class="wrap" style="padding:7rem var(--gut) 6rem;max-width:820px">
   <h1 class="d3">{{ 'cart.title' | t }}</h1>
 
   {% if cart.item_count == 0 %}
@@ -8,45 +13,67 @@
     </a>
   {% else %}
     <form action="{{ routes.cart_url }}" method="post" novalidate>
-      <table style="width:100%;border-collapse:collapse;margin-top:2rem">
-        <tbody>
-          {% for item in cart.items %}
-            <tr style="border-top:1px solid var(--hair)">
-              <td style="padding:1.1rem 0;width:88px">
-                {% if item.image %}
-                  <img src="{{ item.image | image_url: width: 176, height: 176 }}" alt="{{ item.title | escape }}"
-                       width="88" height="88" style="border-radius:12px">
-                {% endif %}
-              </td>
-              <td style="padding:1.1rem 1rem">
-                <strong>{{ item.product.title }}</strong><br>
-                <span class="body" style="font-size:.9rem">{{ item.variant.title }}</span>
-              </td>
-              <td style="padding:1.1rem 0;text-align:right;white-space:nowrap">
-                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0"
-                       style="width:64px;padding:.4rem;text-align:center">
-              </td>
-              <td style="padding:1.1rem 0;text-align:right;white-space:nowrap">
-                {{ item.final_line_price | money }}
-              </td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      {% for item in cart.items %}
+        <div class="cart-row">
+          {% if item.image %}
+            <img src="{{ item.image | image_url: width: 160, height: 160 }}" alt="{{ item.title | escape }}"
+                 width="72" height="72" class="cart-thumb">
+          {% endif %}
+          <div class="cart-info">
+            <strong>{{ item.product.title }}</strong>
+            <span class="body">{{ item.variant.title }}</span>
+          </div>
+          <input type="number" name="updates[]" value="{{ item.quantity }}" min="0"
+                 aria-label="Quantity" class="cart-qty">
+          <span class="cart-price">{{ item.final_line_price | money }}</span>
+        </div>
+      {% endfor %}
 
-      <div style="display:flex;justify-content:space-between;align-items:baseline;
-                  border-top:1px solid var(--hair);padding-top:1.2rem;margin-top:.4rem">
+      <div class="cart-total">
         <span class="body">{{ 'cart.subtotal' | t }}</span>
-        <span class="price">{{ cart.total_price | money }}</span>
+        <span class="cart-sum">{{ cart.total_price | money }}</span>
       </div>
-      <p class="body" style="font-size:.88rem;margin:.4rem 0 1.4rem">
+      <p class="body cart-note">
         Shipping included, anywhere in Australia. Taxes calculated at checkout.
       </p>
 
-      <button type="submit" name="update" class="opt" style="padding:.8rem 1.2rem">Update</button>
-      <button type="submit" name="checkout" class="cta" style="margin-top:1rem">
-        {{ 'cart.checkout' | t }}
-      </button>
+      <div class="cart-actions">
+        <button type="submit" name="update" class="opt cart-update">Update</button>
+        <button type="submit" name="checkout" class="cta cart-checkout">{{ 'cart.checkout' | t }}</button>
+      </div>
     </form>
   {% endif %}
 </div>
+
+{% stylesheet %}
+.cart-row{
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  flex-wrap:wrap;
+  padding:1.1rem 0;
+  border-top:1px solid var(--hair);
+}
+.cart-thumb{border-radius:12px;flex:0 0 auto;width:72px;height:72px;object-fit:cover}
+.cart-info{display:flex;flex-direction:column;gap:.15rem;flex:1 1 8rem;min-width:0}
+.cart-info strong{font-size:.98rem}
+.cart-info .body{font-size:.86rem}
+.cart-qty{width:60px;padding:.4rem;text-align:center;flex:0 0 auto}
+.cart-price{font-weight:600;white-space:nowrap;flex:0 0 auto;margin-left:auto}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  border-top:1px solid var(--hair);padding-top:1.2rem;margin-top:.4rem;
+}
+/* fluid display face — a fixed size blows out a narrow column */
+.cart-sum{font-family:var(--display);font-weight:800;letter-spacing:-.03em;
+          font-size:clamp(1.5rem,7vw,2.4rem);white-space:nowrap}
+.cart-note{font-size:.88rem;margin:.5rem 0 1.6rem}
+.cart-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.cart-update{padding:.8rem 1.2rem;flex:0 0 auto}
+.cart-checkout{flex:1 1 12rem;min-width:0}
+@media(max-width:420px){
+  .cart-thumb{width:56px;height:56px}
+  .cart-info{flex:1 1 100%;order:-1}
+  .cart-checkout{flex:1 1 100%}
+}
+{% endstylesheet %}
